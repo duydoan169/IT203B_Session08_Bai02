@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/hr/add-employee}" th:object="${employee}" method="post">
+    <div>
+        <label>Tên nhân viên:</label>
+        <input type="text" th:field="*{name}" />
+        <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></p>
+    </div>
+
+    <div>
+        <label>Tuổi:</label>
+        <input type="number" th:field="*{age}" />
+        <p th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color: red;"></p>
+    </div>
+
+    <button type="submit">Thêm mới</button>
+</form>
+
+</body>
+</html>

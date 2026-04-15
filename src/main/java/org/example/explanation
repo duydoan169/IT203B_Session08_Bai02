@@ -1,0 +1,5 @@
+Vì bạn đặt Model model xen giữa, Spring sẽ không thể kết nối kết quả validate của employee vào bindingResult.
+Khi Spring thấy có lỗi validation mà không tìm thấy BindingResult nằm ngay kế sau để "hứng" lỗi,
+nó sẽ mặc định ném ra một ngoại lệ (thường là BindException hoặc MethodArgumentNotValidException).
+Kết quả là Spring tự trả về lỗi HTTP 400 (Bad Request)
+trước khi kịp chạy vào dòng code if (bindingResult.hasErrors()) của bạn.
